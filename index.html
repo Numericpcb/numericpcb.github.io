@@ -6,19 +6,25 @@
   <title>NumericPCB - PCB Layout & CAM Services</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, sans-serif; color: #222; line-height: 1.6; }
 
-    /* Hero + Navbar Wrapper */
+    /* Top Header / Hero */
     .hero {
       background: linear-gradient(90deg, rgba(0, 75, 160, 0.92) 0%, rgba(0, 75, 160, 0.72) 45%, rgba(15, 23, 42, 0.25) 100%),
                   url("image_34c24812.jpg") right center/cover no-repeat;
       color: #fff;
-      min-height: 560px;
       padding: 20px 6%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: min-height 0.3s ease;
+    }
+    .hero.home-mode {
+      min-height: 560px;
+    }
+    .hero.subpage-mode {
+      min-height: auto;
+      padding-bottom: 24px;
     }
 
     /* Top Navigation Bar */
@@ -35,6 +41,7 @@
       font-weight: 800;
       text-decoration: none;
       letter-spacing: 0.5px;
+      cursor: pointer;
     }
     .logo-text span { color: #19b34a; }
     .nav-links {
@@ -49,6 +56,7 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 500;
+      cursor: pointer;
       transition: color 0.2s;
     }
     .nav-links a.active,
@@ -63,11 +71,14 @@
     }
     .btn-inquiry:hover { background: #14963d; }
 
-    /* Hero Headline & Buttons */
+    /* Hero Headline & Buttons (Shown only on Home) */
     .hero-content {
       max-width: 480px;
       margin: auto 0;
       padding: 60px 0;
+    }
+    .hero.subpage-mode .hero-content {
+      display: none;
     }
     .hero-content h1 {
       font-size: clamp(32px, 4.2vw, 50px);
@@ -94,6 +105,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       border: 2px solid #19b34a;
+      cursor: pointer;
       transition: all 0.2s;
     }
     .btn-primary:hover {
@@ -110,6 +122,7 @@
       letter-spacing: 1px;
       text-transform: uppercase;
       border: 2px solid #ffffff;
+      cursor: pointer;
       transition: all 0.2s;
     }
     .btn-secondary:hover {
@@ -117,10 +130,17 @@
       color: #ffffff;
     }
 
-    /* Sections */
+    /* Page Sections */
+    .page-section {
+      display: none;
+    }
+    .page-section.visible {
+      display: block;
+    }
+
     .section {
       max-width: 1140px;
-      margin: 70px auto;
+      margin: 60px auto;
       padding: 0 24px;
     }
     .section h2 {
@@ -191,101 +211,100 @@
       color: #6b7280;
       line-height: 1.7;
     }
+
+    /* Form & Contact Box */
+    .box-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 32px;
+      max-width: 650px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
 
-  <header id="home" class="hero">
+  <header id="top-header" class="hero home-mode">
     <nav class="navbar">
-      <a href="#home" class="logo-text">NUMERIC<span>PCB</span></a>
+      <a onclick="showPage('home')" class="logo-text">NUMERIC<span>PCB</span></a>
       <ul class="nav-links">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#career">Career</a></li>
-        <li><a href="#contact">Contact Us</a></li>
-        <li><a href="#inquiry" class="btn-inquiry">Instant Inquiry</a></li>
+        <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+        <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+        <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+        <li><a onclick="showPage('career')" id="nav-career">Career</a></li>
+        <li><a onclick="showPage('contact')" id="nav-contact">Contact Us</a></li>
+        <li><a onclick="showPage('inquiry')" id="nav-inquiry" class="btn-inquiry">Instant Inquiry</a></li>
       </ul>
     </nav>
 
     <div class="hero-content">
       <h1>Innovation In <strong>PCB CAM &amp;<br>PCB Design</strong></h1>
       <div class="hero-buttons">
-        <a href="#about" class="btn-primary">Learn More</a>
-        <a href="#services" class="btn-secondary">Our Solution</a>
+        <a onclick="showPage('about')" class="btn-primary">Learn More</a>
+        <a onclick="showPage('services')" class="btn-secondary">Our Solution</a>
       </div>
     </div>
   </header>
 
-  <section id="about" class="section">
-    <h2>ABOUT US</h2>
-    <div class="about-content">
-      <p>NumericPCB was started with the aim of offering "World class one-stop CAM and Front End Solutions" for PCB Manufacturers. Our team of engineers has global manufacturing and DFM experience, a critical success factor to understand the requirements of customers at a micro level.</p>
-      <p>The Company believes in complete openness and total commitment in transactions both with the customers and suppliers in the value chain. As an organization, NumericPCB is committed to excelling in the area of CAM/CAD solutions and committed to giving Zero Defect solutions. NumericPCB has nourished a strong team culture along with oriented flexibility, willingness to change and learn, high motivation to meet and exceed delivery requirements. NumericPCB has a good infrastructure facility, necessary skills, tools, and technologies. NumericPCB also has capabilities to deliver complete front-end solutions, which include customer specification review and internalization within the organization.</p>
-    </div>
-  </section>
-
-  <!-- PCB CAM & Design Services -->
-  <section id="services" class="services-section">
-    <div class="services-container">
-      <h2 class="services-title">PCB CAM &amp; DESIGN SERVICES</h2>
-      <div class="services-4grid">
-        
-        <!-- 1. End To End Solutions -->
-        <div class="service-item">
-          <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 44h16l10 4 16-6c2-1 3-3 2-5s-3-2-5-1l-12 4H26"/>
-            <path d="M10 38h12c3 0 6 2 8 4h8c2 0 3 2 3 3s-1 3-3 3H24"/>
-            <path d="M24 22h6v-4a3 3 0 1 1 6 0v4h6v6h-4a3 3 0 1 0 0 6h4v4H24v-4h4a3 3 0 1 0 0-6h-4v-6z"/>
-          </svg>
-          <h3>END TO END SOLUTIONS</h3>
-          <p>NumericPCB can own and deliver end to end solutions, right from RFQ to product rollout, covering all aspects of technical analysis, DFM, DRC, and Panelization.</p>
-        </div>
-
-        <!-- 2. PCB Design Solutions (Replaced Backend Support) -->
-        <div class="service-item">
-          <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="16" y="16" width="32" height="32" rx="4"/>
-            <rect x="24" y="24" width="16" height="16" rx="2"/>
-            <path d="M24 10v6M32 10v6M40 10v6M24 48v6M32 48v6M40 48v6M10 24h6M10 32h6M10 40h6M48 24h6M48 32h6M48 40h6"/>
-          </svg>
-          <h3>PCB DESIGN SOLUTIONS</h3>
-          <p>Schematic capture, multi-layer &amp; high-speed PCB layout, impedance control, and complete fabrication-ready Gerber output packages.</p>
-        </div>
-
-        <!-- 3. Customized Solutions -->
-        <div class="service-item">
-          <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="18" y="10" width="28" height="14" rx="2"/>
-            <path d="M24 17h16"/>
-            <circle cx="24" cy="36" r="5"/>
-            <path d="M15 50c0-5 4-8 9-8s9 3 9 8"/>
-            <circle cx="41" cy="38" r="4"/>
-            <path d="M34 50c0-4 3-7 7-7s7 3 7 7"/>
-          </svg>
-          <h3>CUSTOMIZED SOLUTIONS</h3>
-          <p>NumericPCB works closely with customers to understand the needs and customize the solution to meet the specific requirements.</p>
-        </div>
-
-        <!-- 4. Virtual Offshore CAM Center -->
-        <div class="service-item">
-          <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 50V20l6-6v36"/>
-            <path d="M20 32l10-6v6l10-6v6l10-6v24H20"/>
-            <rect x="25" y="36" width="5" height="4"/>
-            <rect x="34" y="36" width="5" height="4"/>
-            <rect x="43" y="36" width="5" height="4"/>
-            <rect x="25" y="43" width="5" height="4"/>
-            <rect x="34" y="43" width="5" height="4"/>
-            <rect x="43" y="43" width="5" height="4"/>
-          </svg>
-          <h3>VIRTUAL OFFSHORE CAM CENTER</h3>
-          <p>NumericPCB offers Virtual Centrex for CAM Services and Solutions, thus creating cost leadership in quality service delivery.</p>
-        </div>
-
+  <!-- About Us Section -->
+  <section id="about" class="page-section visible">
+    <div class="section">
+      <h2>ABOUT US</h2>
+      <div class="about-content">
+        <p>NumericPCB was started with the aim of offering "World class one-stop CAM and Front End Solutions" for PCB Manufacturers. Our team of engineers has global manufacturing and DFM experience, a critical success factor to understand the requirements of customers at a micro level.</p>
+        <p>The Company believes in complete openness and total commitment in transactions both with the customers and suppliers in the value chain. As an organization, NumericPCB is committed to excelling in the area of CAM/CAD solutions and committed to giving Zero Defect solutions. NumericPCB has nourished a strong team culture along with oriented flexibility, willingness to change and learn, high motivation to meet and exceed delivery requirements. NumericPCB has a good infrastructure facility, necessary skills, tools, and technologies. NumericPCB also has capabilities to deliver complete front-end solutions, which include customer specification review and internalization within the organization.</p>
       </div>
     </div>
   </section>
 
-</body>
-</html>
+  <!-- PCB CAM & Design Services Section -->
+  <section id="services" class="page-section visible">
+    <div class="services-section">
+      <div class="services-container">
+        <h2 class="services-title">PCB CAM &amp; DESIGN SERVICES</h2>
+        <div class="services-4grid">
+          
+          <!-- 1. End To End Solutions -->
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 44h16l10 4 16-6c2-1 3-3 2-5s-3-2-5-1l-12 4H26"/>
+              <path d="M10 38h12c3 0 6 2 8 4h8c2 0 3 2 3 3s-1 3-3 3H24"/>
+              <path d="M24 22h6v-4a3 3 0 1 1 6 0v4h6v6h-4a3 3 0 1 0 0 6h4v4H24v-4h4a3 3 0 1 0 0-6h-4v-6z"/>
+            </svg>
+            <h3>END TO END SOLUTIONS</h3>
+            <p>NumericPCB can own and deliver end to end solutions, right from RFQ to product rollout, covering all aspects of technical analysis, DFM, DRC, and Panelization.</p>
+          </div>
+
+          <!-- 2. PCB Design Solutions -->
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="16" y="16" width="32" height="32" rx="4"/>
+              <rect x="24" y="24" width="16" height="16" rx="2"/>
+              <path d="M24 10v6M32 10v6M40 10v6M24 48v6M32 48v6M40 48v6M10 24h6M10 32h6M10 40h6M48 24h6M48 32h6M48 40h6"/>
+            </svg>
+            <h3>PCB DESIGN SOLUTIONS</h3>
+            <p>Schematic capture, multi-layer &amp; high-speed PCB layout, impedance control, and complete fabrication-ready Gerber output packages.</p>
+          </div>
+
+          <!-- 3. Customized Solutions -->
+          <div class="service-item">
+            <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="18" y="10" width="28" height="14" rx="2"/>
+              <path d="M24 17h16"/>
+              <circle cx="24" cy="36" r="5"/>
