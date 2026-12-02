@@ -1,287 +1,347 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NumericPCB - PCB Layout & CAM Services</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; color: #222; line-height: 1.6; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NumericPCB - PCB Layout & CAM Services</title>
 
-    /* Top Header / Hero */
-    .hero {
-      background: linear-gradient(90deg, rgba(0, 75, 160, 0.92) 0%, rgba(0, 75, 160, 0.72) 45%, rgba(15, 23, 42, 0.25) 100%),
-                  url("image_34c24812.jpg") right center/cover no-repeat;
-      color: #fff;
-      padding: 20px 6%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .hero.home-mode { min-height: 560px; }
-    .hero.subpage-mode { min-height: auto; padding-bottom: 24px; }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#222;line-height:1.6}
 
-    /* Top Navigation Bar */
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .logo-text {
-      color: #fff;
-      font-size: 24px;
-      font-weight: 800;
-      text-decoration: none;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-    }
-    .logo-text span { color: #19b34a; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-      list-style: none;
-    }
-    .nav-links a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: color 0.2s;
-    }
-    .nav-links a.active,
-    .nav-links a:hover { color: #19b34a; }
-    .btn-inquiry {
-      background: #19b34a;
-      color: #fff !important;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
+.hero{
+background:linear-gradient(90deg,rgba(0,75,160,.94),rgba(0,75,160,.72) 55%,rgba(15,23,42,.35)),url("image_34c24812.jpg") right center/cover no-repeat;
+color:#fff;padding:20px 6%;min-height:560px;
+display:flex;flex-direction:column;justify-content:space-between
+}
+.hero.subpage-mode{min-height:auto;padding-bottom:24px}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo-text{color:#fff;font-size:24px;font-weight:800;text-decoration:none;letter-spacing:.5px}
+.logo-text span{color:#19b34a}
+.nav-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;list-style:none}
+.nav-links a{color:#fff;text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
+.nav-links a.active,.nav-links a:hover{color:#19b34a}
+.btn-inquiry{background:#19b34a;color:#fff!important;padding:10px 22px;border-radius:999px}
 
-    /* Hero Headline & Buttons */
-    .hero-content {
-      max-width: 480px;
-      margin: auto 0;
-      padding: 60px 0;
-    }
-    .hero.subpage-mode .hero-content { display: none; }
-    .hero-content h1 {
-      font-size: clamp(32px, 4.2vw, 50px);
-      font-weight: 300;
-      line-height: 1.2;
-      margin-bottom: 32px;
-    }
-    .hero-content h1 strong {
-      font-weight: 800;
-      display: block;
-    }
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: #19b34a;
-      color: #fff;
-      padding: 14px 28px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border: 2px solid #19b34a;
-      cursor: pointer;
-      display: inline-block;
-    }
-    .btn-secondary {
-      background: #ffffff;
-      color: #111827;
-      padding: 14px 28px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border: 2px solid #ffffff;
-      cursor: pointer;
-      display: inline-block;
-    }
+.hero-content{max-width:480px;margin:auto 0;padding:60px 0}
+.hero.subpage-mode .hero-content{display:none}
+.hero-content h1{font-size:clamp(32px,4.2vw,50px);font-weight:300;line-height:1.2;margin-bottom:32px}
+.hero-content h1 strong{font-weight:800;display:block}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary,.btn-secondary{
+padding:14px 28px;text-decoration:none;font-size:14px;font-weight:700;
+letter-spacing:1px;text-transform:uppercase;border:2px solid;display:inline-block
+}
+.btn-primary{background:#19b34a;color:#fff;border-color:#19b34a}
+.btn-secondary{background:#fff;color:#111827;border-color:#fff}
 
-    /* Page Sections */
-    .page-section { display: none; }
-    .page-section.visible { display: block; }
+.page-section{display:none}
+.page-section.visible{display:block}
+.section{max-width:1140px;margin:60px auto;padding:0 24px}
+.section h2,.services-title{
+color:#1f2937;font-size:28px;font-weight:800;
+margin-bottom:24px;text-transform:uppercase
+}
+.about-content p{
+color:#4b5563;font-size:15.5px;line-height:1.85;
+text-indent:30px;margin-bottom:16px;text-align:justify
+}
 
-    .section {
-      max-width: 1140px;
-      margin: 60px auto;
-      padding: 0 24px;
-    }
-    .section h2 {
-      color: #1f2937;
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 20px;
-      text-transform: uppercase;
-    }
+.services-section{
+background:#f9fafb;padding:65px 24px;
+border-top:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9
+}
+.services-container{max-width:1140px;margin:auto}
+.services-title{text-align:center;margin-bottom:42px}
+.services-4grid{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px
+}
+.service-item{
+text-align:center;padding:24px 18px;background:#fff;
+border:1px solid #e5e7eb;border-radius:10px;
+box-shadow:0 5px 18px rgba(15,23,42,.05)
+}
+.service-icon{width:60px;height:60px;margin:0 auto 18px;color:#1f2937}
+.service-item h3{
+font-size:14.5px;font-weight:800;color:#1f2937;
+text-transform:uppercase;margin-bottom:12px;line-height:1.4
+}
+.service-item p{font-size:14px;color:#6b7280;line-height:1.7}
 
-    /* About Us */
-    .about-content p {
-      color: #4b5563;
-      font-size: 15.5px;
-      line-height: 1.85;
-      text-indent: 36px;
-      margin-bottom: 16px;
-      text-align: justify;
-    }
+.box-card{
+background:#f9fafb;border:1px solid #e5e7eb;
+border-radius:8px;padding:32px;max-width:700px
+}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}
+.form-group input,.form-group textarea{
+width:100%;padding:11px 12px;border:1px solid #d1d5db;
+border-radius:6px;font-size:15px;font-family:inherit
+}
+.form-group textarea{min-height:120px;resize:vertical}
+.submit-btn{
+background:#19b34a;color:white;border:0;padding:12px 24px;
+border-radius:5px;font-weight:700;cursor:pointer
+}
+.info-text{color:#4b5563;margin:0 0 18px}
+footer{background:#111827;color:#d1d5db;text-align:center;padding:22px 15px;font-size:14px}
 
-    /* Services 4-Column Layout */
-    .services-section {
-      background: #f9fafb;
-      padding: 75px 24px;
-      border-top: 1px solid #f1f5f9;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .services-container {
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-    .services-title {
-      text-align: center;
-      color: #1f2937;
-      font-size: 28px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 50px;
-    }
-    .services-4grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 32px;
-    }
-    .service-item {
-      text-align: center;
-      padding: 12px;
-    }
-    .service-icon {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 20px;
-      color: #1f2937;
-    }
-    .service-item h3 {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: #1f2937;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-    .service-item p {
-      font-size: 14.5px;
-      color: #6b7280;
-      line-height: 1.7;
-    }
-
-    /* Form & Contact Box */
-    .box-card {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 32px;
-      max-width: 650px;
-    }
-    .form-group { margin-bottom: 16px; }
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-    .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      font-size: 15px;
-    }
-  </style>
+@media(max-width:900px){
+.services-4grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.hero{min-height:480px;padding:18px 5%}
+.navbar{align-items:flex-start}
+.nav-links{gap:12px}
+.nav-links a{font-size:13px}
+.services-4grid{grid-template-columns:1fr}
+.section{margin:38px auto}
+.box-card{padding:22px}
+}
+</style>
 </head>
+
 <body>
 
-  <header id="top-header" class="hero home-mode">
-    <nav class="navbar">
-      <a href="#home" onclick="showPage('home'); return false;" class="logo-text">NUMERIC<span>PCB</span></a>
-      <ul class="nav-links">
-        <li><a href="#home" onclick="showPage('home'); return false;" id="nav-home" class="active">Home</a></li>
-        <li><a href="#about" onclick="showPage('about'); return false;" id="nav-about">About Us</a></li>
-        <li><a href="#services" onclick="showPage('services'); return false;" id="nav-services">Services</a></li>
-        <li><a href="#career" onclick="showPage('career'); return false;" id="nav-career">Career</a></li>
-        <li><a href="#contact" onclick="showPage('contact'); return false;" id="nav-contact">Contact Us</a></li>
-        <li><a href="#inquiry" onclick="showPage('inquiry'); return false;" id="nav-inquiry" class="btn-inquiry">Instant Inquiry</a></li>
-      </ul>
-    </nav>
+<header id="top-header" class="hero home-mode">
+<nav class="navbar">
 
-    <div class="hero-content">
-      <h1>Innovation In <strong>PCB CAM &amp;<br>PCB Design</strong></h1>
-      <div class="hero-buttons">
-        <a href="#about" onclick="showPage('about'); return false;" class="btn-primary">Learn More</a>
-        <a href="#services" onclick="showPage('services'); return false;" class="btn-secondary">Our Solution</a>
-      </div>
-    </div>
-  </header>
+<a href="#home" onclick="showPage('home');return false" class="logo-text">
+NUMERIC<span>PCB</span>
+</a>
 
-  <section id="about" class="page-section visible">
-    <div class="section">
-      <h2>ABOUT US</h2>
-      <div class="about-content">
-        <p>NumericPCB was started with the aim of offering "World class one-stop CAM and Front End Solutions" for PCB Manufacturers. Our team of engineers has global manufacturing and DFM experience, a critical success factor to understand the requirements of customers at a micro level.</p>
-        <p>The Company believes in complete openness and total commitment in transactions both with the customers and suppliers in the value chain. As an organization, NumericPCB is committed to excelling in the area of CAM/CAD solutions and committed to giving Zero Defect solutions. NumericPCB has nourished a strong team culture along with oriented flexibility, willingness to change and learn, high motivation to meet and exceed delivery requirements. NumericPCB has a good infrastructure facility, necessary skills, tools, and technologies. NumericPCB also has capabilities to deliver complete front-end solutions, which include customer specification review and internalization within the organization.</p>
-      </div>
-    </div>
-  </section>
+<ul class="nav-links">
+<li><a href="#home" onclick="showPage('home');return false" id="nav-home" class="active">Home</a></li>
+<li><a href="#about" onclick="showPage('about');return false" id="nav-about">About Us</a></li>
+<li><a href="#services" onclick="showPage('services');return false" id="nav-services">Services</a></li>
+<li><a href="#career" onclick="showPage('career');return false" id="nav-career">Career</a></li>
+<li><a href="#contact" onclick="showPage('contact');return false" id="nav-contact">Contact Us</a></li>
+<li><a href="#inquiry" onclick="showPage('inquiry');return false" id="nav-inquiry" class="btn-inquiry">Instant Inquiry</a></li>
+</ul>
+</nav>
 
-  <section id="services" class="page-section visible">
-    <div class="services-section">
-      <div class="services-container">
-        <h2 class="services-title">PCB CAM &amp; DESIGN SERVICES</h2>
-        <div class="services-4grid">
+<div class="hero-content">
+<h1>Innovation In <strong>PCB CAM &amp;<br>PCB Design</strong></h1>
+<div class="hero-buttons">
+<a href="#about" onclick="showPage('about');return false" class="btn-primary">Learn More</a>
+<a href="#services" onclick="showPage('services');return false" class="btn-secondary">Our Solution</a>
+</div>
+</div>
+</header>
 
-          <div class="service-item">
-            <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 44h16l10 4 16-6c2-1 3-3 2-5s-3-2-5-1l-12 4H26"/>
-              <path d="M10 38h12c3 0 6 2 8 4h8c2 0 3 2 3 3s-1 3-3 3H24"/>
-              <path d="M24 22h6v-4a3 3 0 1 1 6 0v4h6v6h-4a3 3 0 1 0 0 6h4v4H24v-4h4a3 3 0 1 0 0-6h-4v-6z"/>
-            </svg>
-            <h3>END TO END SOLUTIONS</h3>
-            <p>NumericPCB can own and deliver end to end solutions, right from RFQ to product rollout, covering all aspects of technical analysis, DFM, DRC, and Panelization.</p>
-          </div>
+<main>
 
-          <div class="service-item">
-            <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="16" y="16" width="32" height="32" rx="4"/>
-              <rect x="24" y="24" width="16" height="16" rx="2"/>
-              <path d="M24 10v6M32 10v6M40 10v6M24 48v6M32 48v6M40 48v6M10 24h6M10 32h6M10 40h6M48 24h6M48 32h6M48 40h6"/>
-            </svg>
-            <h3>PCB DESIGN SOLUTIONS</h3>
-            <p>Schematic capture, multi-layer &amp; high-speed PCB layout, impedance control, and complete fabrication-ready Gerber output packages.</p>
-          </div>
+<!-- HOME -->
+<section id="home" class="page-section visible">
+<div class="section">
+<h2>Welcome to NumericPCB</h2>
+<p class="info-text">Your partner for PCB CAM, PCB design and customized engineering solutions.</p>
+</div>
+</section>
 
-          <div class="service-item">
-            <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="18" y="10" width="28" height="14" rx="2"/>
-              <path d="M24 17h16"/>
-              <circle cx="24" cy="36" r="5"/>
-              <path d="M15 50c0-5 4-8 9-8s9 3 9 8"/>
-              <circle cx="41" cy="38" r="4"/>
-              <path d="M34 50c0-4 3-7 7-7s7 3 7 7"/>
-            </svg>
-            <h3>CUSTOMIZED SOLUTIONS</h3>
-            <p>NumericPCB works closely with customers to understand the needs and customize the solution to meet the specific requirements.</p>
-          </div>
+<!-- ABOUT US -->
+<section id="about" class="page-section">
+<div class="section">
+<h2>About Us</h2>
+<div class="about-content">
+<p>NumericPCB was started with the aim of offering world-class one-stop CAM and Front End Solutions for PCB Manufacturers. Our team of engineers has global manufacturing and DFM experience, a critical success factor in understanding customer requirements at a micro level.</p>
 
-          <div class="service-item">
+<p>The Company believes in complete openness and total commitment in transactions with customers and suppliers across the value chain. NumericPCB is committed to excelling in CAM/CAD solutions and delivering zero-defect solutions. We have built a strong team culture with flexibility, willingness to change and learn, and a high level of motivation to meet and exceed delivery requirements.</p>
+
+<p>NumericPCB has the infrastructure, skills, tools and technologies required to deliver complete front-end solutions, including customer specification review and internalization within the organization.</p>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="page-section">
+<div class="services-section">
+<div class="services-container">
+<h2 class="services-title">PCB CAM &amp; Design Services</h2>
+
+<div class="services-4grid">
+
+<div class="service-item">
+<svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M10 44h16l10 4 16-6c2-1 3-3 2-5s-3-2-5-1l-12 4H26"/>
+<path d="M10 38h12c3 0 6 2 8 4h8c2 0 3 2 3 3s-1 3-3 3H24"/>
+<path d="M24 22h6v-4a3 3 0 1 1 6 0v4h6v6h-4a3 3 0 1 0 0 6h4v4H24v-4h4a3 3 0 1 0 0-6h-4v-6z"/>
+</svg>
+<h3>End to End Solutions</h3>
+<p>NumericPCB can own and deliver end-to-end solutions, right from RFQ to product rollout, covering technical analysis, DFM, DRC and panelization.</p>
+</div>
+
+<div class="service-item">
+<svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="16" y="16" width="32" height="32" rx="4"/>
+<rect x="24" y="24" width="16" height="16" rx="2"/>
+<path d="M24 10v6M32 10v6M40 10v6M24 48v6M32 48v6M40 48v6M10 24h6M10 32h6M10 40h6M48 24h6M48 32h6M48 40h6"/>
+</svg>
+<h3>PCB Design Solutions</h3>
+<p>Schematic capture, multilayer and high-speed PCB layout, impedance control, design checks and fabrication-ready Gerber output packages.</p>
+</div>
+
+<div class="service-item">
+<svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="18" y="10" width="28" height="14" rx="2"/>
+<path d="M24 17h16"/>
+<circle cx="24" cy="36" r="5"/>
+<path d="M15 50c0-5 4-8 9-8s9 3 9 8"/>
+<circle cx="41" cy="38" r="4"/>
+<path d="M34 50c0-4 3-7 7-7s7 3 7 7"/>
+</svg>
+<h3>Customized Solutions</h3>
+<p>We work closely with customers to understand their needs and tailor solutions to meet specific technical, design and manufacturing requirements.</p>
+</div>
+
+<div class="service-item">
+<svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="9" y="12" width="46" height="31" rx="3"/>
+<path d="M18 51h28M25 43v8M39 43v8M17 22h30M17 29h18"/>
+<circle cx="44" cy="34" r="3"/>
+</svg>
+<h3>Virtual Offshore CAM &amp; Design Center</h3>
+<p>Virtual offshore support for PCB CAM and design activities, helping customers extend their engineering capacity and manage project requirements.</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- CAREER -->
+<section id="career" class="page-section">
+<div class="section">
+<h2>Career</h2>
+<p class="info-text">Interested in building your career with NumericPCB? Share your profile and experience with our team.</p>
+
+<div class="box-card">
+<form onsubmit="submitForm(event,'Career')">
+<div class="form-group">
+<label for="career-name">Full Name</label>
+<input id="career-name" name="name" required>
+</div>
+<div class="form-group">
+<label for="career-email">Email Address</label>
+<input id="career-email" name="email" type="email" required>
+</div>
+<div class="form-group">
+<label for="career-phone">Phone Number</label>
+<input id="career-phone" name="phone" type="tel">
+</div>
+<div class="form-group">
+<label for="career-message">Position / Message</label>
+<textarea id="career-message" name="message" required></textarea>
+</div>
+<button class="submit-btn" type="submit">Submit</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- CONTACT US -->
+<section id="contact" class="page-section">
+<div class="section">
+<h2>Contact Us</h2>
+<p class="info-text">For questions about our PCB CAM and design services, please send us a message.</p>
+
+<div class="box-card">
+<form onsubmit="submitForm(event,'Contact')">
+<div class="form-group">
+<label for="contact-name">Full Name</label>
+<input id="contact-name" name="name" required>
+</div>
+<div class="form-group">
+<label for="contact-email">Email Address</label>
+<input id="contact-email" name="email" type="email" required>
+</div>
+<div class="form-group">
+<label for="contact-subject">Subject</label>
+<input id="contact-subject" name="subject" required>
+</div>
+<div class="form-group">
+<label for="contact-message">Message</label>
+<textarea id="contact-message" name="message" required></textarea>
+</div>
+<button class="submit-btn" type="submit">Send Message</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- INSTANT INQUIRY -->
+<section id="inquiry" class="page-section">
+<div class="section">
+<h2>Instant Inquiry</h2>
+<p class="info-text">Tell us what PCB CAM or design support you need. Our team can review your inquiry.</p>
+
+<div class="box-card">
+<form onsubmit="submitForm(event,'Instant Inquiry')">
+<div class="form-group">
+<label for="inquiry-name">Full Name / Company</label>
+<input id="inquiry-name" name="name" required>
+</div>
+<div class="form-group">
+<label for="inquiry-email">Email Address</label>
+<input id="inquiry-email" name="email" type="email" required>
+</div>
+<div class="form-group">
+<label for="inquiry-phone">Phone Number</label>
+<input id="inquiry-phone" name="phone" type="tel">
+</div>
+<div class="form-group">
+<label for="inquiry-service">Required Service</label>
+<input id="inquiry-service" name="service" placeholder="e.g. PCB Design, CAM, DFM">
+</div>
+<div class="form-group">
+<label for="inquiry-message">Project Details</label>
+<textarea id="inquiry-message" name="message" required></textarea>
+</div>
+<button class="submit-btn" type="submit">Submit Inquiry</button>
+</form>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+© <span id="year"></span> NumericPCB. All Rights Reserved.
+</footer>
+
+<script>
+function showPage(pageId) {
+
+document.querySelectorAll('.page-section').forEach(section => {
+section.classList.toggle('visible', section.id === pageId);
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+link.classList.remove('active');
+});
+
+const activeLink = document.getElementById('nav-' + pageId);
+if (activeLink) activeLink.classList.add('active');
+
+const header = document.getElementById('top-header');
+
+header.classList.toggle('home-mode', pageId === 'home');
+header.classList.toggle('subpage-mode', pageId !== 'home');
+
+window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function submitForm(event, formType) {
+event.preventDefault();
+
+alert(formType + ' form is ready, but it is not connected to an email/server yet. Connect a form service or backend to receive submissions.');
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+showPage('home');
+</script>
+
+</body>
+</html>
