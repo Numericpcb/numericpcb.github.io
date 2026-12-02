@@ -1,1 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NumericPCB - PCB Layout & CAM Services</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, sans-serif; color: #222; line-height: 1.6; }
 
+    /* Hero + Navbar Wrapper */
+    .hero {
+      background: linear-gradient(90deg, rgba(0, 102, 204, 0.85), rgba(30, 15, 60, 0.75)),
+                  url("image_34c24812.jpg") center/cover no-repeat;
+      color: #fff;
+      min-height: 540px;
+      padding: 20px 6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo-text {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+    .logo-text span { color: #19b34a; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a.active,
+    .nav-links a:hover { color: #19b34a; }
+    .btn-inquiry {
+      background: #19b34a;
+      color: #fff !important;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-inquiry:hover { background: #14963d; }
+
+    /* Hero Headline */
+    .hero-content {
+      max-width: 680px;
+      margin: auto 0;
+      padding: 60px 0;
+    }
+    .hero-content h1 {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero-content p {
+      font-size: 18px;
+      opacity: 0.92;
+      margin-bottom: 28px;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1100px;
+      margin: 70px auto;
+      padding: 0 24px;
+    }
+    .section h2 {
+      color: #19b34a;
+      font-size: 22px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .card {
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 28px;
+      background: #fafafa;
+    }
+    .card h3 {
+      color: #0066cc;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header id="home" class="hero">
+    <nav class="navbar">
+      <a href="#home" class="logo-text">NUMERIC<span>PCB</span></a>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#pcb-layout">PCB Layout Design</a></li>
+        <li><a href="#pcb-cam">PCB Cam Services</a></li>
+        <li><a href="#career">Career</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#inquiry" class="btn-inquiry">Instant Inquiry</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-content">
+      <h1>"Innovation is one of our core business functions"</h1>
+      <p>Precision PCB layout engineering and CAM tooling solutions built for reliable manufacturing.</p>
+      <a href="#inquiry" class="btn-inquiry">Request a Quote</a>
+    </div>
+  </header>
+
+  <section id="about" class="section">
+    <h2>About Us</h2>
+    <p>Add your company introduction, PCB design capabilities, and experience here.</p>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div id="pcb-layout" class="card">
+        <h3>PCB Layout Design</h3>
+        <p>High-speed, multi-layer, and HDI board layouts optimized for signal integrity and manufacturability.</p>
+      </div>
+      <div id="pcb-cam" class="card">
+        <h3>PCB CAM Services</h3>
+        <p>DFM checks, Gerber verification, panelization, and fabrication-ready tooling packages.</p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
