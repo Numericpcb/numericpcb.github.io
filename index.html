@@ -63,7 +63,7 @@
     }
     .btn-inquiry:hover { background: #14963d; }
 
-    /* Hero Headline & Buttons (Strictly Left Aligned, No Overlap) */
+    /* Hero Headline & Buttons */
     .hero-content {
       max-width: 480px;
       margin: auto 0;
@@ -119,34 +119,81 @@
 
     /* Sections */
     .section {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 70px auto;
       padding: 0 24px;
     }
     .section h2 {
-      color: #19b34a;
-      font-size: 22px;
-      margin-bottom: 14px;
+      color: #1f2937;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 20px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    /* Services Grid */
-    .services-grid {
+    /* About Us Styling */
+    .about-content p {
+      color: #4b5563;
+      font-size: 15.5px;
+      line-height: 1.85;
+      text-indent: 36px;
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    /* Services 4-Column Layout */
+    .services-section {
+      background: #f9fafb;
+      padding: 75px 24px;
+      border-top: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .services-section.white-bg {
+      background: #ffffff;
+      border-top: none;
+    }
+    .services-container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .services-title {
+      text-align: center;
+      color: #1f2937;
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 50px;
+    }
+    .services-4grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-top: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 32px;
     }
-    .card {
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 28px;
-      background: #fafafa;
+    .service-item {
+      text-align: center;
+      padding: 12px;
     }
-    .card h3 {
-      color: #0066cc;
-      margin-bottom: 10px;
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 20px;
+      color: #1f2937;
+    }
+    .service-item h3 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1f2937;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .service-item p {
+      font-size: 14.5px;
+      color: #6b7280;
+      line-height: 1.7;
     }
   </style>
 </head>
@@ -158,8 +205,7 @@
       <ul class="nav-links">
         <li><a href="#home" class="active">Home</a></li>
         <li><a href="#about">About Us</a></li>
-        <li><a href="#pcb-layout">PCB Layout Design</a></li>
-        <li><a href="#pcb-cam">PCB Cam Services</a></li>
+        <li><a href="#services">Services</a></li>
         <li><a href="#career">Career</a></li>
         <li><a href="#contact">Contact Us</a></li>
         <li><a href="#inquiry" class="btn-inquiry">Instant Inquiry</a></li>
@@ -176,23 +222,71 @@
   </header>
 
   <section id="about" class="section">
-    <h2>About Us</h2>
-    <p>Add your company introduction, PCB design capabilities, and experience here.</p>
+    <h2>ABOUT US</h2>
+    <div class="about-content">
+      <p>NumericPCB was started with the aim of offering "World class one-stop CAM and Front End Solutions" for PCB Manufacturers. Our team of engineers has global manufacturing and DFM experience, a critical success factor to understand the requirements of customers at a micro level.</p>
+      <p>The Company believes in complete openness and total commitment in transactions both with the customers and suppliers in the value chain. As an organization, NumericPCB is committed to excelling in the area of CAM/CAD solutions and committed to giving Zero Defect solutions. Our organization skills comprise managing Business Dynamics, Human Resource Management, Imparting Training Skills, Quick Delivery scaling to customer needs. NumericPCB has nourished a strong team culture along with oriented flexibility, willingness to change and learn, high motivation to meet and exceed delivery requirements. NumericPCB has a good infrastructure facility, necessary skills, tools, and technologies. NumericPCB also has capabilities to deliver complete front-end solutions, which include customer specification review and internalization within the organization.</p>
+    </div>
   </section>
 
-  <section id="services" class="section">
-    <h2>Our Services</h2>
-    <div class="services-grid">
-      <div id="pcb-layout" class="card">
-        <h3>PCB Layout Design</h3>
-        <p>High-speed, multi-layer, and HDI board layouts optimized for signal integrity and manufacturability.</p>
-      </div>
-      <div id="pcb-cam" class="card">
-        <h3>PCB CAM Services</h3>
-        <p>DFM checks, Gerber verification, panelization, and fabrication-ready tooling packages.</p>
+  <!-- 1. PCB CAM Services -->
+  <section id="services" class="services-section">
+    <div class="services-container">
+      <h2 class="services-title">PCB CAM SERVICES</h2>
+      <div class="services-4grid">
+        
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 44h16l10 4 16-6c2-1 3-3 2-5s-3-2-5-1l-12 4H26"/>
+            <path d="M10 38h12c3 0 6 2 8 4h8c2 0 3 2 3 3s-1 3-3 3H24"/>
+            <path d="M24 22h6v-4a3 3 0 1 1 6 0v4h6v6h-4a3 3 0 1 0 0 6h4v4H24v-4h4a3 3 0 1 0 0-6h-4v-6z"/>
+          </svg>
+          <h3>END TO END SOLUTIONS</h3>
+          <p>NumericPCB can own and deliver end to end solutions, right from RFQ to product rollout, covering all aspects of technical analysis, DFM, DRC, and Panelization.</p>
+        </div>
+
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 14h20l8 12v14l-8 10H22l-8-10V26l8-12z"/>
+            <circle cx="32" cy="32" r="8"/>
+            <path d="M28 32h8M32 28v8"/>
+          </svg>
+          <h3>BACKEND SUPPORT</h3>
+          <p>Backend data management to manage information database for historic retrieval and archival of deployed solutions.</p>
+        </div>
+
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18" y="10" width="28" height="14" rx="2"/>
+            <path d="M24 17h16"/>
+            <circle cx="24" cy="36" r="5"/>
+            <path d="M15 50c0-5 4-8 9-8s9 3 9 8"/>
+            <circle cx="41" cy="38" r="4"/>
+            <path d="M34 50c0-4 3-7 7-7s7 3 7 7"/>
+          </svg>
+          <h3>CUSTOMIZED SOLUTIONS</h3>
+          <p>NumericPCB works closely with customers to understand the needs and customize the solution to meet the specific requirements.</p>
+        </div>
+
+        <div class="service-item">
+          <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 50V20l6-6v36"/>
+            <path d="M20 32l10-6v6l10-6v6l10-6v24H20"/>
+            <rect x="25" y="36" width="5" height="4"/>
+            <rect x="34" y="36" width="5" height="4"/>
+            <rect x="43" y="36" width="5" height="4"/>
+            <rect x="25" y="43" width="5" height="4"/>
+            <rect x="34" y="43" width="5" height="4"/>
+            <rect x="43" y="43" width="5" height="4"/>
+          </svg>
+          <h3>VIRTUAL OFFSHORE CAM CENTER</h3>
+          <p>NumericPCB offers Virtual Centrex for CAM Services and Solutions, thus creating cost leadership in quality service delivery.</p>
+        </div>
+
       </div>
     </div>
   </section>
 
-</body>
-</html>
+  <!-- 2. PCB Design Services -->
+  <section id="pcb-design" class="services-section white-bg">
+    <div class="services-container">
