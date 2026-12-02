@@ -98,6 +98,7 @@
       text-transform: uppercase;
       border: 2px solid #19b34a;
       cursor: pointer;
+      display: inline-block;
     }
     .btn-secondary {
       background: #ffffff;
@@ -110,6 +111,7 @@
       text-transform: uppercase;
       border: 2px solid #ffffff;
       cursor: pointer;
+      display: inline-block;
     }
 
     /* Page Sections */
@@ -215,22 +217,22 @@
 
   <header id="top-header" class="hero home-mode">
     <nav class="navbar">
-      <a onclick="showPage('home')" class="logo-text">NUMERIC<span>PCB</span></a>
+      <a href="#home" onclick="showPage('home'); return false;" class="logo-text">NUMERIC<span>PCB</span></a>
       <ul class="nav-links">
-        <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
-        <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
-        <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
-        <li><a onclick="showPage('career')" id="nav-career">Career</a></li>
-        <li><a onclick="showPage('contact')" id="nav-contact">Contact Us</a></li>
-        <li><a onclick="showPage('inquiry')" id="nav-inquiry" class="btn-inquiry">Instant Inquiry</a></li>
+        <li><a href="#home" onclick="showPage('home'); return false;" id="nav-home" class="active">Home</a></li>
+        <li><a href="#about" onclick="showPage('about'); return false;" id="nav-about">About Us</a></li>
+        <li><a href="#services" onclick="showPage('services'); return false;" id="nav-services">Services</a></li>
+        <li><a href="#career" onclick="showPage('career'); return false;" id="nav-career">Career</a></li>
+        <li><a href="#contact" onclick="showPage('contact'); return false;" id="nav-contact">Contact Us</a></li>
+        <li><a href="#inquiry" onclick="showPage('inquiry'); return false;" id="nav-inquiry" class="btn-inquiry">Instant Inquiry</a></li>
       </ul>
     </nav>
 
     <div class="hero-content">
       <h1>Innovation In <strong>PCB CAM &amp;<br>PCB Design</strong></h1>
       <div class="hero-buttons">
-        <a onclick="showPage('about')" class="btn-primary">Learn More</a>
-        <a onclick="showPage('services')" class="btn-secondary">Our Solution</a>
+        <a href="#about" onclick="showPage('about'); return false;" class="btn-primary">Learn More</a>
+        <a href="#services" onclick="showPage('services'); return false;" class="btn-secondary">Our Solution</a>
       </div>
     </div>
   </header>
@@ -281,10 +283,3 @@
               <path d="M34 50c0-4 3-7 7-7s7 3 7 7"/>
             </svg>
             <h3>CUSTOMIZED SOLUTIONS</h3>
-            <p>NumericPCB works closely with customers to understand the needs and customize the solution to meet the specific requirements.</p>
-          </div>
-
-          <div class="service-item">
-            <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 50V20l6-6v36"/>
-              <path d="M20 32l10-6v6l10-6v6l10-6v24H20"/>
